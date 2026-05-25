@@ -3,6 +3,7 @@ import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.edge.EdgeDriver;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
@@ -11,11 +12,14 @@ public class TextBoxExample {
 
     WebDriver driver;
     @BeforeMethod
-    public void linkExample() {
-
+    public void linkExample() throws InterruptedException {
+         //When you using this need send parameter value to the ChromeDriver()
+        // ChromeOptions chromeOptions = new ChromeOptions();
+       // chromeOptions.setBrowserVersion("122");
         driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.get("https://www.leafground.com/input.xhtml");
+        Thread.sleep(3000);
     }
 
     @Test
@@ -44,6 +48,8 @@ public class TextBoxExample {
         //06)Type your enmail and tab,confirm control moved to next element
         driver.findElement(By.id("j_idt88:j_idt99")).sendKeys("ushithainduwara40@gmail.com"+ Keys.TAB + "Confirmed control moved to the next element" );
 
+        //07)text editor
+        driver.findElement(By.xpath("//*[@id='j_idt88:j_idt103_editor']/div[1]")).sendKeys("This is a text editor");
     }
 
 
